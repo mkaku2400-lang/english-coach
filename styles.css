@@ -124,6 +124,63 @@ main { max-width: 640px; margin: 0 auto; padding: 14px 14px 80px; }
 .heard { font-size: 14px; color: var(--muted); margin: 4px 0 0; }
 .heard span { font-family: var(--latin); }
 
+/* home actions, cards, settings */
+.home-actions { display: flex; gap: 10px; margin-top: 12px; }
+.home-actions .btn { flex: 1; }
+.home-actions #goRoleplay { flex: 2; }
+.card { background: var(--card); border-radius: var(--radius); padding: 10px 14px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+.card.warn { background: #fff7ed; }
+.card-title { font-size: 18px; margin: 0 0 4px; color: var(--brand); }
+.card p { margin: 4px 0; }
+.steps { margin: 4px 0; padding-right: 22px; }
+.steps a { font-family: var(--latin); color: var(--brand); }
+.text-input {
+  width: 100%; min-height: 50px; border: 2px solid #cbd5e1; border-radius: 12px;
+  padding: 6px 12px; font-family: var(--latin); font-size: 16px; background: #fff; margin: 6px 0;
+}
+.text-input:focus { outline: none; border-color: var(--brand); }
+.check { display: flex; align-items: center; gap: 8px; font-size: 15px; }
+.check input { width: 22px; height: 22px; }
+.key-status { font-weight: 700; }
+.key-status.good { color: var(--good); }
+.key-status.bad { color: var(--bad); }
+.btn-danger { background: var(--bad-bg); color: var(--bad); }
+.btn:disabled { opacity: .45; cursor: default; }
+.label { font-size: 14px; color: var(--muted); margin: 6px 0 2px; }
+.chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.mini {
+  border: 0; border-radius: 10px; background: var(--brand-soft); color: var(--brand);
+  font: inherit; font-size: 14px; padding: 2px 12px; min-height: 38px; cursor: pointer;
+}
+
+/* role-play chat */
+.rp-title { margin: 0 4px 6px; color: var(--muted); font-size: 15px; }
+.chat { display: flex; flex-direction: column; gap: 10px; padding-bottom: 230px; }
+.bubble { border-radius: var(--radius); padding: 8px 12px; max-width: 92%; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+.bubble .who { font-size: 13px; }
+.bubble p { margin: 2px 0; }
+.bubble .en { font-size: 19px; font-weight: 600; text-align: left; }
+.bubble.client { background: var(--client); align-self: flex-end; }
+.bubble.client .who { color: var(--client-ink); }
+.bubble.you { background: var(--you); align-self: flex-start; }
+.bubble.feedback { background: #fffbeb; border: 1px solid #fcd34d; align-self: stretch; max-width: 100%; }
+.bubble.feedback .who { color: #b45309; }
+.bubble.feedback .better { color: var(--good); }
+.bubble.error { background: var(--bad-bg); color: var(--bad); align-self: stretch; max-width: 100%; }
+.bubble-actions { display: flex; gap: 6px; margin-top: 4px; flex-wrap: wrap; }
+.thinking { color: var(--muted); text-align: center; animation: pulse 1s infinite; }
+.rp-controls {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 6;
+  background: var(--bg); border-top: 1px solid #d1d5db;
+  padding: 8px 14px calc(8px + env(safe-area-inset-bottom));
+}
+.rp-controls > * { max-width: 612px; margin-left: auto; margin-right: auto; }
+.rp-controls .actions { margin-top: 6px; }
+.rp-controls .actions .btn { min-height: 46px; font-size: 15px; }
+.type-box { display: flex; gap: 8px; align-items: center; margin-bottom: 6px; }
+.type-box .text-input { margin: 0; flex: 3; }
+.type-box .btn { flex: 1; }
+
 .toast {
   position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%);
   background: #111827; color: #fff; padding: 8px 18px; border-radius: 12px;

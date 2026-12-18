@@ -30,6 +30,10 @@
         <div class="stat"><b id="statSentences">0</b><span>جملے بولے</span></div>
       </div>
       <p id="supportNote" class="note hidden"></p>
+      <div class="home-actions">
+        <button class="btn btn-speak" id="goRoleplay">🤖 AI کلائنٹ سے مشق</button>
+        <button class="btn btn-soft" id="goSettings">⚙️ سیٹنگز</button>
+      </div>
       <h2 class="section-title">اسباق</h2>
       <ol id="lessonList" class="lesson-list"></ol>
       <p class="note small">ہر سبق میں «آپ» والے جملے کم از کم 70% صحیح بولیں تو سبق مکمل ہو جاتا ہے۔</p>
@@ -48,11 +52,85 @@
       </div>
       <div id="lineList" class="line-list"></div>
     </section>
+
+    <!-- Settings screen -->
+    <section id="settingsScreen" class="hidden">
+      <div class="card">
+        <h2 class="card-title">Gemini چابی (API key)</h2>
+        <p>AI کلائنٹ والی مشق Google Gemini سے چلتی ہے۔ اس کے لیے آپ کی اپنی مفت چابی چاہیے:</p>
+        <ol class="steps">
+          <li>فون کے Chrome میں <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" dir="ltr">aistudio.google.com/apikey</a> کھولیں اور اپنے Google اکاؤنٹ سے داخل ہوں۔</li>
+          <li><b dir="ltr">Create API key</b> دبائیں اور بنی ہوئی چابی کاپی کریں۔</li>
+          <li>نیچے والے خانے میں چابی پیسٹ کریں اور «محفوظ کریں» دبائیں۔</li>
+        </ol>
+        <p id="keyStatus" class="key-status"></p>
+        <input id="keyInput" class="text-input" type="password" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="API key paste here">
+        <label class="check"><input type="checkbox" id="showKeyChk"> چابی دکھائیں</label>
+        <div class="actions">
+          <button class="btn btn-speak" id="saveKeyBtn">محفوظ کریں</button>
+          <button class="btn btn-danger hidden" id="deleteKeyBtn">چابی ہٹائیں</button>
+        </div>
+        <p class="note small">چابی صرف اسی فون میں رہتی ہے اور صرف Google کو بھیجی جاتی ہے۔ اسے کسی کو نہ دکھائیں۔</p>
+      </div>
+      <div class="card">
+        <h2 class="card-title">AI ماڈل</h2>
+        <select id="modelSelect" class="text-input" dir="ltr">
+          <option value="auto">Auto (recommended)</option>
+          <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite</option>
+          <option value="gemini-flash-latest">gemini-flash-latest</option>
+          <option value="gemini-3.1-flash-lite">gemini-3.1-flash-lite</option>
+          <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite</option>
+        </select>
+        <p class="note small">«Auto» رکھیں تو ایپ خود وہ ماڈل چُنے گی جو آپ کی مفت چابی پر چلتا ہے۔</p>
+      </div>
+      <div class="card warn">
+        <h2 class="card-title">ضروری بات</h2>
+        <p>Google کے مفت پلان میں Google آپ کی مشق والی گفتگو اپنی سروس بہتر کرنے کے لیے استعمال کر سکتا ہے۔ اس لیے اس مشق میں کسی اصل کلائنٹ کا نام، فون نمبر یا کوئی ذاتی بات نہ بولیں۔</p>
+        <p>مفت پلان کی ایک حد ہے (ایک منٹ میں اور ایک دن میں کتنی بار)۔ حد پوری ہو جائے تو ایپ اردو میں بتا دے گی۔</p>
+      </div>
+    </section>
+
+    <!-- Role-play screen -->
+    <section id="roleplayScreen" class="hidden">
+      <div id="rpSetup">
+        <div class="card">
+          <h2 class="card-title">کلائنٹ کال کی مشق</h2>
+          <p>AI ایک امریکی کلائنٹ بنے گا اور آسان انگریزی میں ایک ایک سوال پوچھے گا۔ آپ بول کر جواب دیں۔ ہر جواب کے بعد اردو میں مشورہ ملے گا۔</p>
+          <p class="label">کون سی کال؟</p>
+          <div id="scenarioList" class="chip-row"></div>
+          <p id="rpNoKey" class="note hidden">پہلے سیٹنگز میں اپنی Gemini چابی ڈالیں۔ <button class="mini" id="rpGoSettings">⚙️ سیٹنگز</button></p>
+          <button class="btn btn-speak btn-wide" id="rpStartBtn">▶ کال شروع کریں</button>
+          <p class="note small">گفتگو میں کسی اصل کلائنٹ کا نام یا ذاتی بات نہ بولیں (Google کا مفت پلان)۔</p>
+        </div>
+      </div>
+      <div id="rpChatWrap" class="hidden">
+        <p class="rp-title" id="rpScenarioTitle"></p>
+        <div id="rpChat" class="chat"></div>
+        <p id="rpThinking" class="thinking hidden">کلائنٹ سوچ رہا ہے…</p>
+        <div id="rpEnd" class="card hidden">
+          <p>کال ختم ہو گئی۔ شاباش! اوپر «بہتر جملے» دوبارہ سنیں اور بول کر دیکھیں۔</p>
+          <button class="btn btn-speak btn-wide" id="rpAgainBtn">↻ نئی کال</button>
+        </div>
+        <div id="rpControls" class="rp-controls">
+          <div id="rpTypeBox" class="type-box hidden">
+            <input id="rpTypeInput" class="text-input" dir="ltr" type="text" placeholder="Type your answer in English">
+            <button class="btn btn-soft" id="rpSendBtn">بھیجیں</button>
+          </div>
+          <button class="btn btn-speak btn-wide" id="rpMicBtn">🎤 جواب بولیں</button>
+          <div class="actions">
+            <button class="btn btn-listen" id="rpRepeatBtn">🔊 سوال دوبارہ</button>
+            <button class="btn btn-listen" id="rpTypeToggle">⌨️ لکھ کر</button>
+            <button class="btn btn-danger" id="rpStopBtn">ختم کریں</button>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <div id="toast" class="toast hidden" role="status"></div>
 
   <script src="lessons.js"></script>
+  <script src="roleplay.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

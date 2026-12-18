@@ -1,6 +1,6 @@
 // Service worker: app shell cached for offline use; Google Fonts cached at runtime.
-const CACHE = "english-coach-v1";
-const SHELL = ["./", "index.html", "styles.css", "app.js", "lessons.js", "manifest.json",
+const CACHE = "english-coach-v2";
+const SHELL = ["./", "index.html", "styles.css", "app.js", "lessons.js", "roleplay.js", "manifest.json",
   "icons/icon-192.png", "icons/icon-512.png"];
 
 self.addEventListener("install", (e) => {

@@ -20,7 +20,7 @@
   function dayKey(d) {
     return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
   }
-  function markPractice(lessonId, idx, score) {
+  function countPractice() {
     const today = dayKey(new Date());
     if (progress.lastDay !== today) {
       const y = new Date(); y.setDate(y.getDate() - 1);
@@ -28,9 +28,12 @@
       progress.lastDay = today;
     }
     progress.practised += 1;
+    saveProgress();
+  }
+  function markPractice(lessonId, idx, score) {
     const k = lessonId + ":" + idx;
     progress.best[k] = Math.max(progress.best[k] || 0, score);
-    saveProgress();
+    countPractice();
   }
   function currentStreak() {
     // streak is broken if the last practice day was before yesterday
@@ -309,28 +312,44 @@
   }
 
   // ---------- routing ----------
+  const SCREENS = ["homeScreen", "lessonScreen", "settingsScreen", "roleplayScreen"];
+  function showScreen(id, title) {
+    SCREENS.forEach((s) => $(s).classList.toggle("hidden", s !== id));
+    $("backBtn").classList.toggle("hidden", id === "homeScreen");
+    $("pageTitle").textContent = title;
+    window.scrollTo(0, 0);
+  }
+
   function route() {
     stopPlayAll();
     if (activeRec) { activeRec.abort(); activeRec = null; }
-    const m = location.hash.match(/^#lesson\/(\w+)/);
+    if (window.RP) window.RP.stopMic();
+    if (synth) synth.cancel();
+    const h = location.hash;
+    const m = h.match(/^#lesson\/(\w+)/);
     const lesson = m && LESSONS.find((l) => l.id === m[1]);
     if (lesson) {
-      $("homeScreen").classList.add("hidden");
-      $("lessonScreen").classList.remove("hidden");
-      $("backBtn").classList.remove("hidden");
-      $("pageTitle").textContent = lesson.title;
+      showScreen("lessonScreen", lesson.title);
       renderLesson(lesson);
-      window.scrollTo(0, 0);
+    } else if (h === "#settings") {
+      showScreen("settingsScreen", "سیٹنگز");
+      window.RP.renderSettings();
+    } else if (h === "#roleplay") {
+      showScreen("roleplayScreen", "AI کلائنٹ");
+      window.RP.showSetup();
     } else {
-      $("lessonScreen").classList.add("hidden");
-      $("homeScreen").classList.remove("hidden");
-      $("backBtn").classList.add("hidden");
-      $("pageTitle").textContent = "انگلش کوچ";
+      showScreen("homeScreen", "انگلش کوچ");
       renderHome();
     }
   }
 
+  // helpers shared with roleplay.js
+  window.EC = { speak, SR, toast, el, countPractice };
+  window.RP.init();
+
   $("backBtn").addEventListener("click", () => { location.hash = ""; });
+  $("goRoleplay").addEventListener("click", () => { location.hash = "#roleplay"; });
+  $("goSettings").addEventListener("click", () => { location.hash = "#settings"; });
   $("rateSlow").addEventListener("click", () => setRate(0.7));
   $("rateNormal").addEventListener("click", () => setRate(1));
   $("playAllBtn").addEventListener("click", playAll);
