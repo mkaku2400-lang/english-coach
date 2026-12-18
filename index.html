@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>English Coach</title>
+  <meta name="theme-color" content="#0f766e">
+  <meta name="description" content="فری لانسرز کے لیے کلائنٹ کال کی انگریزی مشق">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <button id="backBtn" class="icon-btn hidden" aria-label="واپس">→</button>
+    <h1 id="pageTitle">انگلش کوچ</h1>
+    <span class="spacer"></span>
+  </header>
+
+  <main id="app">
+    <!-- Home screen -->
+    <section id="homeScreen">
+      <div class="stats">
+        <div class="stat"><b id="statStreak">0</b><span>دن لگاتار</span></div>
+        <div class="stat"><b id="statLessons">0/8</b><span>سبق مکمل</span></div>
+        <div class="stat"><b id="statSentences">0</b><span>جملے بولے</span></div>
+      </div>
+      <p id="supportNote" class="note hidden"></p>
+      <h2 class="section-title">اسباق</h2>
+      <ol id="lessonList" class="lesson-list"></ol>
+      <p class="note small">ہر سبق میں «آپ» والے جملے کم از کم 70% صحیح بولیں تو سبق مکمل ہو جاتا ہے۔</p>
+    </section>
+
+    <!-- Lesson screen -->
+    <section id="lessonScreen" class="hidden">
+      <div class="lesson-head">
+        <p class="lesson-en" dir="ltr" id="lessonEn"></p>
+        <div class="speed-row">
+          <span>آواز کی رفتار:</span>
+          <button class="chip active" data-rate="0.7" id="rateSlow">آہستہ</button>
+          <button class="chip" data-rate="1" id="rateNormal">عام</button>
+        </div>
+        <button class="btn btn-wide btn-soft" id="playAllBtn">▶ پوری گفتگو سنیں</button>
+      </div>
+      <div id="lineList" class="line-list"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+
+  <script src="lessons.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
